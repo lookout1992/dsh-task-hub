@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "任务中枢",
+    "description": "在本地或 NAS 的 tasks.json 上维护任务看板：对话里用 task_add / task_update / task_list / task_done / task_projects 五个工具，侧栏图标打开多视图面板，/t /done /due 三个命令零 token 读写；巡检每分钟在本地检查提醒、逾期升级（P2→P1→P0，重复间隔 60→30→15 分钟）、周期任务补生与每日快照，从不调用模型。任务采集只读配置的任务笔记目录与每日清单文件，产出候选清单，勾选后才入库，绝不自动建卡、不写回 markdown。",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "title": "任务中枢",
+    "description": "看板、项目、聚合与日程"
+  },
+  "view": {
+    "status": "按状态",
+    "project": "按项目",
+    "aggregate": "聚合",
+    "schedule": "日程",
+    "sources": "采集候选"
+  },
+  "toolbar": {
+    "new": "＋ 新任务",
+    "refresh": "刷新",
+    "sources": "从文件采集",
+    "close": "关闭"
+  },
+  "status": {
+    "todo": "待办",
+    "doing": "进行中",
+    "waiting": "等待",
+    "blocked": "受阻",
+    "unverified": "未验收",
+    "done": "已完成"
+  },
+  "aggregate": {
+    "overdue": "逾期",
+    "today": "今天",
+    "doing": "进行中",
+    "week": "本周",
+    "unverified": "未验收"
+  },
+  "empty": {
+    "noTasks": "还没有任务。点「＋ 新任务」或在对话里说一句要做的事。",
+    "noCandidates": "没有新的候选任务。",
+    "noProject": "这个项目还没有任务。",
+    "loadFailed": "加载失败：{error}"
+  },
+  "actions": {
+    "start": "开始",
+    "finish": "完成",
+    "finishWithEvidence": "完成并填证据",
+    "finishWithoutEvidence": "完成（无证据 → 未验收）",
+    "addEvidence": "补证据",
+    "wait": "设为等待",
+    "block": "标记受阻",
+    "note": "加笔记",
+    "archive": "归档项目",
+    "commit": "勾选入库"
+  },
+  "field": {
+    "priority": "优先级",
+    "due": "截止",
+    "project": "项目",
+    "waitingOn": "等谁/等什么",
+    "depends": "依赖",
+    "acceptance": "验收判据",
+    "evidence": "证据",
+    "noDue": "无截止",
+    "unverifiedBadge": "未验收"
+  },
+  "toast": {
+    "reminder": "到期提醒",
+    "escalated": "已逾期，优先级升级",
+    "created": "已创建",
+    "saved": "已保存",
+    "conflict": "另一台机器刚改过数据，已重新加载"
+  }
+}

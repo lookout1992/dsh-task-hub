@@ -1,0 +1,58 @@
+# dsh-task-hub: one Host row. It owns the data file under dataDir, the
+# /api/local/task-hub REST routes, the task_* agent tools, the /t /done /due
+# slash commands and the local patrol timer. Disabling the row removes all of
+# them and leaves the JSON file untouched.
+- insert:
+    - id: dsh-task-hub
+      name: dsh-task-hub
+      config:
+        # Data directory: tasks.json, templates.json, backups/ and inbox/ all
+        # live here. Default is ~/.dsh-task-hub when omitted. Point it at a
+        # NAS/cloud-synced folder to share the board between machines.
+        # dataDir: 'D:\sync\dsh-task-hub'
+        dataDir: ''
+        # Reminder lead time before a task's due time, in minutes.
+        remindLeadMin: 60
+        # Daily snapshots kept under backups/YYYY-MM-DD@<machine>/tasks.json.
+        backupKeepDays: 30
+        # Patrol tick. Local only: no model request is ever made by the patrol.
+        patrolIntervalSec: 60
+        # Neutral self marker: a task whose assignee contains it is "mine"
+        # (other assignees get the watch flag instead). Set it to your own
+        # name/nickname for the owner filter to recognize you.
+        me: me
+        # Weekly report: natural weeks (Monday 00:00 local), most recent N, clamp 1..52.
+        reportWeeks: 4
+        # Suspected duplicates: max reported pairs. Duplicates are only looked
+        # for ACROSS different source documents.
+        duplicateLimit: 50
+
+        # --- Markdown intake sources (both optional) --------------------------
+        # Directory of task notes: one markdown file per task, the file name is
+        # the title, YAML frontmatter carries status/priority/due/scheduled.
+        # Empty = disabled (the import drawer reports "not configured").
+        # taskNotesDir: 'D:\notes\Tasks'
+        taskNotesDir: ''
+        # Rolling daily checklist: a `- [ ]` markdown list where TAB-indented
+        # children become subtasks. Empty = disabled.
+        # dailyFile: 'D:\notes\daily.md'
+        dailyFile: ''
+
+        # --- Experience templates (optional) ----------------------------------
+        # Skills root scanned for METHODOLOGY steps (read-only, never modified).
+        # Default: $DSH_HOME\skills when DSH_HOME is set, else disabled.
+        skillsDir: ''
+        # Only these skill directories contribute template candidates
+        # (case-insensitive match on the directory name). An empty list scans
+        # every skill.
+        skillsWhitelist: []
+        # Methodology note roots scanned for step lists (read-only).
+        methodologyDirs: []
+        # Only directories with these basenames are scanned (empty = all).
+        methodologyWhitelist: []
+
+        # --- Windows quick-add hotkey helper (optional, off by default) -------
+        # `true` launches helper/QuickAddHotkey.exe (system-wide Ctrl+Alt+N →
+        # focus DSH → open the new-task drawer). The exe is NOT shipped; build
+        # it once with csc (see README) and keep `false` until it exists.
+        quickAddHelper: false

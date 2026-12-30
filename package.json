@@ -1,0 +1,37 @@
+{
+  "name": "dsh-task-hub",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Task kanban for DeepSeek Harness: tasks.json on local disk or a NAS, agent tools, local slash commands, a zero-token patrol (reminders, overdue escalation, recurrence), Chinese time parsing, markdown task intake, search/duplicate detection and a weekly report.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "helper/QuickAddHotkey.cs"
+  ],
+  "repository": "https://github.com/lookout1992/dsh-task-hub",
+  "license": "MIT",
+  "engines": { "dsh": ">=0.2.2-rc.1 <0.3.0 || >=0.4.0-rc.1 <0.5.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Task hub",
+    "description": "Keeps a task board in tasks.json on local disk or a NAS: five chat tools (task_add, task_update, task_list, task_done, task_projects), a multi-view side panel, and the zero-token commands /t, /done and /due. A per-minute local patrol handles reminders, overdue escalation (P2→P1→P0 with 60/30/15-minute repeats), recurring-task respawn and the daily snapshot, and never calls a model. Task intake only reads the configured task-notes directory and daily checklist file, proposes a candidate list, and creates cards only after you tick them; no markdown file is written.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "title": "Task hub",
+    "description": "Board, projects, aggregates and schedule"
+  },
+  "view": {
+    "status": "By status",
+    "project": "By project",
+    "aggregate": "Aggregate",
+    "schedule": "Schedule",
+    "sources": "Candidates"
+  },
+  "toolbar": {
+    "new": "+ New task",
+    "refresh": "Refresh",
+    "sources": "Scan files",
+    "close": "Close"
+  },
+  "status": {
+    "todo": "To do",
+    "doing": "Doing",
+    "waiting": "Waiting",
+    "blocked": "Blocked",
+    "unverified": "Unverified",
+    "done": "Done"
+  },
+  "aggregate": {
+    "overdue": "Overdue",
+    "today": "Today",
+    "doing": "In progress",
+    "week": "This week",
+    "unverified": "Unverified"
+  },
+  "empty": {
+    "noTasks": "No tasks yet. Use \"+ New task\" or say what needs doing in chat.",
+    "noCandidates": "No new candidates.",
+    "noProject": "This project has no tasks.",
+    "loadFailed": "Load failed: {error}"
+  },
+  "actions": {
+    "start": "Start",
+    "finish": "Finish",
+    "finishWithEvidence": "Finish with evidence",
+    "finishWithoutEvidence": "Finish (no evidence → unverified)",
+    "addEvidence": "Add evidence",
+    "wait": "Waiting on",
+    "block": "Mark blocked",
+    "note": "Add note",
+    "archive": "Archive project",
+    "commit": "Create selected"
+  },
+  "field": {
+    "priority": "Priority",
+    "due": "Due",
+    "project": "Project",
+    "waitingOn": "Waiting on",
+    "depends": "Depends on",
+    "acceptance": "Acceptance criteria",
+    "evidence": "Evidence",
+    "noDue": "No due date",
+    "unverifiedBadge": "Unverified"
+  },
+  "toast": {
+    "reminder": "Due now",
+    "escalated": "Overdue — priority raised",
+    "created": "Created",
+    "saved": "Saved",
+    "conflict": "Another machine changed the data; reloaded"
+  }
+}
